@@ -1,0 +1,670 @@
+/* frontend/src/MyStats.css */
+
+.mystats-page {
+    background-color: #141414;
+    min-height: 100vh;
+    color: white;
+    padding-top: 100px; /* Lasă spațiu pentru navbar-ul fixed */
+}
+
+.nav-link.active {
+    color: #d580ff; /* Culoarea mov din poza ta */
+    font-weight: 700;
+}
+
+.stats-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+.stats-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    color: #e5e5e5;
+}
+
+/* Grid pentru carduri */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #1f1f1f, #181818);
+    border: 1px solid rgba(156, 39, 176, 0.2);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(156, 39, 176, 0.15);
+    border-color: rgba(156, 39, 176, 0.6);
+}
+
+.stat-card h3 {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.stat-number.genre {
+    color: #9c27b0;
+    font-size: 2.2rem;
+    text-shadow: 0 0 15px rgba(156, 39, 176, 0.4);
+}
+
+/* Secțiunea Watchlist */
+.watchlist-section {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 15px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.watchlist-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.watchlist-empty {
+    text-align: center;
+    padding: 50px 0;
+    color: #888;
+}
+
+.btn-explore {
+    margin-top: 20px;
+    background-color: #9c27b0;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-explore:hover {
+    background-color: #7b1fa2;
+}
+
+/* --- EFECTE PREMIUM PENTRU CARD SI BUTONUL DE STERGERE --- */
+.movie-card {
+    position: relative;
+    overflow: visible !important; 
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-origin: center center;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+/* Clasa speciala care se activeaza fix cand apesi pe X */
+.movie-card.removing {
+    transform: scale(0.8) translateY(30px);
+    opacity: 0;
+    pointer-events: none; 
+}
+
+/* Design-ul butonului X */
+.btn-remove {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: rgba(20, 20, 20, 0.95);
+    color: #e5e5e5;
+    border: 2px solid #9c27b0;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: scale(0.5) rotate(-45deg);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.movie-card:hover .btn-remove {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.btn-remove:hover {
+    background: #e50914; 
+    color: white;
+    border-color: #e50914;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.6), 0 0 30px rgba(229, 9, 20, 0.3);
+    transform: scale(1.15);
+}
+
+.btn-remove:active {
+    transform: scale(0.9);
+}
+
+/* BUTON RATING (Similar cu X) */
+.btn-rating-toggle {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    background: rgba(20, 20, 20, 0.95);
+    color: #888;
+    border: 2px solid #555;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 101;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.movie-card:hover .btn-rating-toggle {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.btn-rating-toggle.has-rating {
+    color: #ffeb3b;
+    border-color: #ffeb3b;
+}
+
+.btn-rating-toggle:hover {
+    color: #ffeb3b;
+    border-color: #ffeb3b;
+    box-shadow: 0 0 10px rgba(255, 235, 59, 0.4);
+}
+
+/* POP-UP RATING */
+.rating-popup-box {
+    position: absolute;
+    top: 30px;
+    left: -10px;
+    background: #1f1f1f;
+    border: 1px solid #9c27b0;
+    border-radius: 10px;
+    padding: 12px;
+    z-index: 110;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 140px;
+    animation: popupFadeIn 0.2s ease-out;
+}
+
+@keyframes popupFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.rating-popup-box p {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.stars-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 5px;
+}
+
+.rating-value {
+    font-size: 11px;
+    color: #9c27b0;
+    font-weight: bold;
+}
+
+.star {
+    font-size: 1.4rem;
+    color: #444;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star:hover, .star.active {
+    color: #ffeb3b;
+}
+
+/* Layout-ul care combină cardurile și graficul */
+.stats-visual-layout {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 60px;
+    align-items: stretch;
+}
+
+.stats-visual-layout .stats-grid {
+    flex: 2;
+    margin-bottom: 0;
+}
+
+.chart-container-card {
+    flex: 1;
+    background: linear-gradient(145deg, #1f1f1f, #181818);
+    border: 1px solid rgba(156, 39, 176, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-container-card h3 {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .stats-visual-layout {
+        flex-direction: column;
+    }
+}
+
+/* Stil pentru graficul de tip Donut */
+.premium-chart {
+    background: rgba(31, 31, 31, 0.6) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(156, 39, 176, 0.3) !important;
+}
+
+.premium-chart h3 {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem !important;
+    color: #d580ff !important;
+}
+
+/* Evidențiere secțiune vizionate */
+.highlighted-section {
+    background: linear-gradient(180deg, rgba(156, 39, 176, 0.08) 0%, rgba(20, 20, 20, 0) 100%) !important;
+    border-top: 1px solid rgba(156, 39, 176, 0.2) !important;
+}
+
+/* Efect de scroll mai frumos pentru liste */
+.list-animated {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #9c27b0 #141414;
+}
+
+.list-animated::-webkit-scrollbar {
+    height: 6px;
+}
+
+.list-animated::-webkit-scrollbar-thumb {
+    background: #9c27b0;
+    border-radius: 10px;
+}
+
+/* ================= GAMIFICATION ================= */
+.dashboard-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stats-title {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.level-badge {
+    background: linear-gradient(45deg, #9c27b0, #e50914);
+    font-size: 1.2rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-left: 15px;
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.gamification-container {
+    background: rgba(30, 30, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.gamification-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+.gamification-info strong {
+    color: #ffeb3b;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9c27b0, #d580ff);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(213, 128, 255, 0.5);
+    transition: width 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ================= TOP 5 DRAG & DROP ================= */
+.top5-section {
+    margin: 40px 0 60px 0;
+    padding: 30px;
+    background: linear-gradient(180deg, rgba(156, 39, 176, 0.1) 0%, rgba(20, 20, 20, 0) 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(156, 39, 176, 0.2);
+}
+
+.top5-drop-area {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.top5-slot {
+    width: 150px;
+    height: 225px;
+    border: 2px dashed #666;
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background: rgba(0,0,0,0.2);
+}
+
+.top5-slot.is-over {
+    border-color: #ffeb3b;
+    background: rgba(255, 235, 59, 0.1);
+    transform: scale(1.05);
+}
+
+.slot-placeholder {
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.slot-content {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slot-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #ffeb3b;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.top5-rank {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    background: #ffeb3b;
+    color: #000;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    z-index: 5;
+    box-shadow: 0 0 15px rgba(255, 235, 59, 0.6);
+}
+
+.btn-unpin {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(229, 9, 20, 0.9);
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.top5-slot:hover .btn-unpin {
+    opacity: 1;
+}
+
+/* Butonul din pop-up-ul de rating (Fallback pentru mobil/click) */
+.btn-pin-top {
+    margin-top: 10px;
+    background: #333;
+    color: white;
+    border: 1px solid #9c27b0;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 11px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-pin-top.active {
+    background: #9c27b0;
+    font-weight: bold;
+}
+
+/* ================= TOP 5 CLICK & SELECT ================= */
+.slot-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 13px;
+}
+
+.btn-add-to-slot {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid #666;
+    color: #666;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.top5-slot:hover .btn-add-to-slot {
+    background: #ffeb3b;
+    border-color: #ffeb3b;
+    color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 235, 59, 0.4);
+}
+
+/* ================= MODAL SELECȚIE TOP 5 ================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: #1a1a1a;
+    border: 1px solid #9c27b0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #333;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #ffeb3b;
+}
+
+.btn-close-modal {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.btn-close-modal:hover {
+    color: white;
+}
+
+.modal-movie-grid {
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    overflow-y: auto;
+}
+
+/* Scrollbar pentru modal */
+.modal-movie-grid::-webkit-scrollbar { width: 8px; }
+.modal-movie-grid::-webkit-scrollbar-thumb { background: #9c27b0; border-radius: 4px; }
+
+.modal-movie-card {
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-align: center;
+}
+
+.modal-movie-card img {
+    width: 100%;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: border 0.2s;
+}
+
+.modal-movie-card:hover {
+    transform: translateY(-5px);
+}
+
+.modal-movie-card:hover img {
+    border-color: #ffeb3b;
+    box-shadow: 0 5px 15px rgba(255, 235, 59, 0.3);
+}
+
+.modal-movie-title {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #ccc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ================= REPARAȚIE GHOST CLICK ================= */
+.safe-modal-content {
+    background: #1a1a1a;
+    border: 1px solid #9c27b0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+    /* Aici e magia: activăm animația de blocare a click-urilor */
+    animation: slideUp 0.3s ease, blockGhostClick 0.4s forwards;
+}
+
+@keyframes blockGhostClick {
+    0% { pointer-events: none; }
+    99% { pointer-events: none; }
+    100% { pointer-events: auto; }
+}

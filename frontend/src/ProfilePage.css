@@ -1,0 +1,328 @@
+/* frontend/src/ProfilePage.css - SETTINGS VERSION */
+
+.profile-container {
+    background-color: #141414;
+    min-height: 100vh;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header simplu */
+.settings-header {
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 30px;
+}
+
+.settings-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.settings-header p {
+    color: #888;
+}
+
+/* Containerul Principal */
+.settings-wrapper {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    width: 90%;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Sidebar Meniu Stânga */
+.settings-sidebar {
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.sidebar-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    padding: 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.sidebar-btn:hover {
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+.sidebar-btn.active {
+    background: linear-gradient(90deg, #9c27b0, #6a0080);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+}
+
+/* Zona de Conținut Dreapta */
+.settings-content {
+    flex: 1;
+    background: #1f1f1f;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    animation: fadeIn 0.4s ease;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    color: white;
+}
+
+/* Formulare */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    color: #ccc;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    background: #141414;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-color: #9c27b0;
+}
+
+/* Avatar Selector */
+.avatar-grid {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.avatar-option {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s;
+    display: flex; justify-content: center; align-items: center;
+    font-weight: bold; color: white;
+}
+
+.avatar-option:hover { transform: scale(1.1); }
+.avatar-option.selected { border-color: #9c27b0; box-shadow: 0 0 10px rgba(156, 39, 176, 0.5); }
+
+/* Butoane Acțiune */
+.btn-save {
+    background: #46d369; /* Verde */
+    color: black;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-save:hover { opacity: 0.9; }
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid #e50914;
+    color: #e50914;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-danger:hover { background: #e50914; color: white; }
+
+/* Toggles (Switch-uri) */
+.preference-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 26px;
+    background: #333;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.toggle-switch.active { background: #9c27b0; }
+
+.toggle-thumb {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.toggle-switch.active .toggle-thumb { transform: translateX(24px); }
+
+@media (max-width: 768px) {
+    .settings-wrapper { flex-direction: column; }
+    .settings-sidebar { width: 100%; display: flex; overflow-x: auto; }
+    .sidebar-btn { justify-content: center; white-space: nowrap; }
+}
+/* --- CSS NOU PENTRU NOILE FUNCȚIONALITĂȚI --- */
+
+/* CARD ABONAMENT PREMIUM */
+.subscription-card {
+    background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+/* O dungă colorată sus pentru accent */
+.subscription-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #e50914, #9c27b0);
+}
+
+.plan-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+}
+
+.plan-name { font-size: 1.8rem; font-weight: 800; color: white; margin: 0; }
+.plan-badge {
+    background: #9c27b0; color: white; padding: 5px 15px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+}
+
+.plan-details { color: #aaa; margin-bottom: 25px; line-height: 1.6; }
+.plan-details strong { color: white; }
+
+.invoice-row {
+    display: flex; justify-content: space-between; padding: 15px 0;
+    border-bottom: 1px solid #333; color: #ccc; font-size: 0.9rem;
+}
+.invoice-row:last-child { border-bottom: none; }
+
+/* DISPOZITIVE ACTIVE */
+.device-item {
+    display: flex; align-items: center; gap: 20px;
+    background: #1a1a1a; padding: 20px; border-radius: 10px;
+    border: 1px solid #333; margin-bottom: 15px;
+    transition: border-color 0.3s;
+}
+.device-item:hover { border-color: #555; }
+
+.device-icon {
+    font-size: 2rem; color: #555;
+    background: #111; width: 60px; height: 60px;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 50%;
+}
+
+.device-info h4 { margin: 0 0 5px 0; color: white; font-size: 1.1rem; }
+.device-info p { margin: 0; color: #777; font-size: 0.85rem; }
+
+.device-status {
+    margin-left: auto; color: #46d369; font-size: 0.8rem; font-weight: bold;
+    display: flex; align-items: center; gap: 5px;
+}
+.status-dot { width: 8px; height: 8px; background: #46d369; border-radius: 50%; }
+
+.btn-revoke {
+    background: transparent; border: 1px solid #e50914; color: #e50914;
+    padding: 5px 15px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; margin-left: 20px;
+}
+.btn-revoke:hover { background: #e50914; color: white; }
+
+/* SUPORT FORM */
+.support-textarea {
+    width: 100%; height: 120px; background: #141414; border: 1px solid #444;
+    color: white; padding: 15px; border-radius: 8px; resize: none; margin-bottom: 20px;
+}
+/* --- css/ProfilePage.css --- (Adaugă la final) */
+
+/* ... restul codului tău ... */
+
+/* SUPORT FORM */
+.support-textarea {
+    width: 100%; height: 120px; background: #141414; border: 1px solid #444;
+    color: white; padding: 15px; border-radius: 8px; resize: none; margin-bottom: 20px;
+}
+
+/* =========================================
+   BUTON LOGOUT PREMIUM (NOU)
+   ========================================= */
+.btn-logout-premium {
+    background: rgba(229, 9, 20, 0.1); /* Tentă roșie transparentă */
+    border: 1px solid #e50914;          /* Contur roșu Netflix */
+    color: #e50914;
+    padding: 8px 25px;
+    border-radius: 50px;                /* Complet rotunjit (Pill shape) */
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;                          /* Spațiu între icon și text */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 0 rgba(0,0,0,0);    /* Fără umbră inițial */
+}
+
+.btn-logout-premium:hover {
+    background: #e50914;                /* Devine roșu plin la hover */
+    color: white;
+    transform: translateY(-2px);        /* Se ridică puțin */
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4); /* Glow roșu elegant */
+}
+
+/* Stil pentru iconița SVG */
+.btn-logout-premium svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;                 /* Ia automat culoarea textului */
+    transition: transform 0.3s ease;
+}
+
+/* Animație iconiță la hover */
+.btn-logout-premium:hover svg {
+    transform: translateX(4px);         /* Iconița "fuge" puțin spre dreapta */
+}

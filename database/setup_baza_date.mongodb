@@ -1,0 +1,49 @@
+// 1. Selectăm (sau creăm) baza de date 'cinema_db'
+use('cinema_db');
+
+// 2. Opțional: Ștergem colecția 'movies' existentă pentru a începe pe curat
+// (Asta e util când testezi, ca să nu adaugi aceleași filme de 10 ori)
+db.movies.drop();
+
+// 3. Inserăm filmele (inclusiv cele din viitor - 2026, 2027)
+db.movies.insertMany([
+  {
+    "title": "Avatar: The Tulkun Rider",
+    "year": 2026,
+    "genres": ["Sci-Fi", "Action"],
+    "releaseDate": new Date("2026-12-18"),
+    "director": "James Cameron"
+  },
+  {
+    "title": "Avengers: Secret Wars",
+    "year": 2027,
+    "genres": ["Action", "Fantasy"],
+    "releaseDate": new Date("2027-05-07"),
+    "director": "Unknown"
+  },
+  {
+    "title": "The Batman - Part II",
+    "year": 2026,
+    "genres": ["Crime", "Drama"],
+    "releaseDate": new Date("2026-10-02"),
+    "director": "Matt Reeves"
+  },
+  {
+    "title": "Dune: Messiah",
+    "year": 2027,
+    "genres": ["Sci-Fi", "Adventure"],
+    "releaseDate": new Date("2027-03-15"),
+    "director": "Denis Villeneuve"
+  },
+  {
+    "title": "Star Wars: New Jedi Order",
+    "year": 2027,
+    "genres": ["Sci-Fi", "Action"],
+    "releaseDate": new Date("2027-12-17"),
+    "director": "Sharmeen Obaid-Chinoy"
+  }
+]);
+
+// 4. Verificare: Afișăm un mesaj și lista filmelor inserate
+console.log("Baza de date a fost populată cu succes!");
+db.movies.find({}, { title: 1, year: 1, releaseDate: 1 });

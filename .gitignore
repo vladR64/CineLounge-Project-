@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Node / React
+node_modules/
+build/
+.eslintcache
+
+# Altele
+.DS_Store

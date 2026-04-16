@@ -1,0 +1,380 @@
+/* frontend/src/LandingPage.css - VERSIUNEA FINALĂ MOV (PURPLE) & FIX-URI */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* 1. RESETARE GLOBALA IMPORTANTA (Repară butonul tăiat) */
+* {
+  box-sizing: border-box; /* Asta asigură că padding-ul nu lărgește pagina aiurea */
+}
+
+body, html {
+  margin: 0; padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #141414; color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* --- NAVBAR --- */
+.landing-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 50px; 
+  position: absolute; top: 0; left: 0; /* Asigurăm poziția corectă */
+  width: 100%; 
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+}
+
+.logo {
+  font-size: 2rem; font-weight: 700; 
+  color: #9c27b0; /* Mov */
+  letter-spacing: 1px; cursor: pointer;
+  text-shadow: 0 2px 10px rgba(156, 39, 176, 0.5); 
+}
+
+/* REPARAT BUTON SIGN IN */
+.signin-btn {
+  background-color: #9c27b0; 
+  color: white; border: none;
+  padding: 10px 24px; border-radius: 5px; font-weight: 600; cursor: pointer;
+  transition: all 0.3s ease; 
+  white-space: nowrap; /* Textul pe un singur rând */
+  flex-shrink: 0; /* Nu lăsăm butonul să fie strivit */
+  min-width: 100px;
+}
+.signin-btn:hover { 
+  background-color: #7b1fa2; 
+  transform: scale(1.05); 
+}
+
+/* --- HERO SECTION --- */
+.hero-content {
+  height: 85vh; 
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 0 20px;
+  background-size: cover; 
+  background-position: center; 
+  position: relative;
+  
+  /* --- EFECT NOU: PARALLAX --- */
+  background-attachment: fixed; /* Asta face magia 3D */
+}
+
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, #120a14 5%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%);
+    z-index: 1;
+}
+
+.hero-text-container { z-index: 2; position: relative; }
+
+/* REPARAT TEXT TITLU (Să nu mai fie roșu) */
+.hero-content h1 {
+  font-size: 3.5rem; font-weight: 700; margin-bottom: 15px; max-width: 800px; line-height: 1.2;
+  
+  /* --- EFECT NOU: GRADIENT TEXT ANIMAT --- */
+  background: linear-gradient(to right, #ffffff 20%, #d580ff 40%, #9c27b0 60%, #ffffff 80%);
+  background-size: 200% auto;
+  color: #000; /* Fallback */
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  animation: shine 5s linear infinite; /* Animația continuă */
+  text-shadow: none; /* Scoatem umbra ca să se vadă gradientul clar */
+}
+
+/* Definim animația */
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.hero-content h3 { font-size: 1.3rem; margin-bottom: 30px; color: #e0e0e0; }
+
+.get-started-btn {
+  padding: 15px 40px; font-size: 1.5rem;
+  background: linear-gradient(45deg, #9c27b0, #7b1fa2); 
+  color: white;
+  border: none; border-radius: 8px; cursor: pointer; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(156, 39, 176, 0.4); 
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.get-started-btn:hover { 
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(156, 39, 176, 0.6);
+}
+
+/* --- UPCOMING SLIDER SECTION --- */
+.upcoming-section {
+  padding: 20px 50px 50px 50px; position: relative; z-index: 10; margin-top: -80px;
+}
+
+.upcoming-title {
+  font-size: 1.8rem; margin-bottom: 25px; font-weight: 600; color: white;
+  display: flex; align-items: center; gap: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+.upcoming-title::before {
+  content: ''; display: block; width: 5px; height: 30px;
+  background-color: #9c27b0; 
+  border-radius: 2px;
+}
+
+/* SLIDER CONTAINER */
+.slider-container { width: 100%; overflow: hidden; }
+
+.movie-slider {
+  display: flex; gap: 20px; 
+  overflow-x: auto; padding: 20px 5px 40px 5px;
+  cursor: grab; 
+  will-change: transform; 
+  scrollbar-width: none; user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.movie-slider.active {
+  cursor: grabbing; 
+  transform: scale(0.995); 
+}
+
+/* Cardurile */
+.movie-card {
+  min-width: 220px; height: 330px; border-radius: 12px;
+  position: relative; 
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+  pointer-events: none; 
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5); flex-shrink: 0;
+}
+
+.movie-card img { 
+    width: 100%; height: 100%; object-fit: cover; 
+    pointer-events: none; 
+}
+
+/* Hover Effect */
+.movie-slider:not(.active) .movie-card:hover {
+  transform: scale(1.08) translateY(-5px); 
+  z-index: 30;
+  box-shadow: 0 20px 40px rgba(156, 39, 176, 0.2);
+  border: 2px solid rgba(156, 39, 176, 0.3); 
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2rem; }
+  .upcoming-section { padding: 20px; margin-top: 0; }
+  .movie-card { min-width: 160px; height: 240px; }
+  .landing-nav { padding: 15px 20px; } /* Padding mai mic pe mobil */
+}
+
+/* --- FEATURES SECTION --- */
+.features-section {
+  padding: 60px 20px;
+  background-color: #0a050a; 
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.features-container {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 30px; max-width: 1200px; margin: 0 auto;
+}
+
+.feature-card {
+  background: linear-gradient(145deg, #1a121f, #120a14);
+  padding: 40px 30px;
+  border-radius: 15px; width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #333;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(156, 39, 176, 0.3); 
+  border-color: #9c27b0; 
+}
+
+.feature-icon {
+  width: 60px; height: 60px; margin-bottom: 20px;
+  fill: #9c27b0; 
+}
+
+.feature-card h3 {
+  font-size: 1.5rem; margin-bottom: 15px; color: white;
+}
+
+.feature-card p {
+  color: #aaa; font-size: 0.95rem; line-height: 1.6;
+}
+
+/* --- FOOTER --- */
+.landing-footer {
+  background-color: #0a050a; 
+  padding: 50px 20px 20px; color: #757575;
+  font-size: 0.9rem; border-top: 1px solid #222;
+  margin-top: 50px; position: relative; z-index: 10;
+}
+
+.footer-content {
+  max-width: 1000px; margin: 0 auto; display: flex;
+  flex-direction: column; gap: 30px;
+}
+
+.footer-links {
+  display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+}
+
+.footer-links span { cursor: pointer; transition: color 0.2s; }
+.footer-links span:hover { color: white; text-decoration: underline; }
+
+.footer-social {
+  display: flex; justify-content: center; gap: 20px; margin-bottom: 20px;
+}
+
+.footer-social svg {
+  width: 24px; height: 24px; fill: white;
+  cursor: pointer; transition: transform 0.2s, fill 0.2s;
+}
+
+.footer-social svg:hover {
+  fill: #9c27b0; 
+  transform: scale(1.2);
+}
+
+.copyright {
+  text-align: center; margin-top: 20px; font-size: 0.8rem;
+}
+
+/* --- SCROLL REVEAL ANIMATIONS --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px); /* Elementele sunt mai jos cu 50px */
+  transition: all 1s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0); /* Revin la poziția normală */
+}
+
+/* --- AUTHENTICATION STYLES (Login & Register) --- */
+
+/* Containerul care ține tot ecranul */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cutia de sticlă (Glassmorphism) */
+.auth-box {
+  position: relative;
+  z-index: 10;
+  background: rgba(20, 20, 20, 0.6); /* Negru transparent */
+  backdrop-filter: blur(15px);       /* Efectul de ceață/sticlă */
+  -webkit-backdrop-filter: blur(15px);
+  padding: 60px 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(156, 39, 176, 0.2); /* Bordură fină mov */
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8); /* Umbră puternică în spate */
+  
+  /* Animație de intrare */
+  animation: slideInUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Titlul Formularului */
+.auth-title {
+  color: white;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px rgba(156, 39, 176, 0.5); /* Neon mov */
+}
+
+/* Input-urile (Câmpurile de text) */
+.auth-input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.05); /* Aproape invizibil */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+/* Când dai click pe input */
+.auth-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #9c27b0; /* Se face mov */
+  box-shadow: 0 0 15px rgba(156, 39, 176, 0.3); /* Strălucește */
+  transform: scale(1.02); /* Se mărește puțin */
+}
+
+/* Link-urile de jos */
+.auth-footer {
+  margin-top: 25px;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.auth-link {
+  color: #d05ce3; /* Mov deschis */
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 5px;
+  transition: color 0.3s;
+}
+
+.auth-link:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #d05ce3;
+  text-decoration: underline;
+}
+
+.back-link {
+  margin-top: 15px;
+  color: #777;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.back-link:hover { color: white; }
+
+/* Animația Keyframes */
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- AUTH LOGO (Logo-ul de pe paginile de login/register) --- */
+.auth-logo {
+  position: absolute;
+  top: 30px;
+  left: 50px;
+  z-index: 20; /* Să fie peste overlay-ul negru */
+  /* Moștenește stilul clasei .logo, dar forțăm poziția */
+}
+
+/* Pe mobil îl mutăm puțin mai spre margine */
+@media (max-width: 768px) {
+  .auth-logo {
+    top: 20px;
+    left: 20px;
+    font-size: 1.5rem;
+  }
+}

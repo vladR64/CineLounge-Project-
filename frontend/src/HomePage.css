@@ -1,0 +1,775 @@
+/* frontend/src/HomePage.css - FINAL NAVIGATION UPDATE */
+
+/* --- 1. NAVBAR --- */
+.dashboard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    
+    /* --- EFECTUL NOU --- */
+    background: rgba(20, 20, 20, 0.3); /* Transparent */
+    backdrop-filter: blur(15px);       /* Efectul de ceață */
+    -webkit-backdrop-filter: blur(15px); /* Pentru Safari */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Linie fină jos */
+    transition: all 0.3s ease;
+  }
+  
+  /* Când dai scroll, o facem puțin mai întunecată */
+  .dashboard-nav.scrolled {
+    background: rgba(10, 5, 10, 0.85);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+  
+  .nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex: 1;
+  }
+  
+  .nav-right { justify-content: flex-end; }
+  .nav-center { flex: 0; }
+  
+  .nav-link {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: #9c27b0; }
+  
+  .nav-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #9c27b0;
+    cursor: pointer;
+    text-shadow: 0 0 10px rgba(156, 39, 176, 0.6);
+    letter-spacing: 2px;
+  }
+  
+  .nav-profile-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    width: 45px; height: 45px; border-radius: 50%;
+    cursor: pointer; transition: background 0.3s; border: 1px solid transparent;
+  }
+  .nav-profile-wrapper:hover {
+    background: rgba(255,255,255,0.1); border-color: rgba(156, 39, 176, 0.5);
+  }
+  .profile-icon-svg { width: 32px; height: 32px; fill: #e5e5e5; transition: fill 0.3s; }
+  .nav-profile-wrapper:hover .profile-icon-svg { fill: #9c27b0; }
+
+  .nav-search-container {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 5px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    margin-right: 15px; /* Spațiu față de avatar */
+}
+
+/* Când search-ul e deschis, îi dăm un fundal și bordură */
+.nav-search-container.active {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: #9c27b0;
+}
+
+.search-icon {
+    width: 24px; 
+    height: 24px; 
+    fill: white; 
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.search-icon:hover {
+    transform: scale(1.1);
+}
+
+.search-input {
+    width: 0; /* Ascuns inițial */
+    opacity: 0;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.4s ease-in-out; /* Animația de deschidere */
+}
+
+/* Când e activ, se lățește */
+.nav-search-container.active .search-input {
+    width: 200px;
+    opacity: 1;
+    padding-left: 10px;
+    margin-right: 5px;
+}
+  
+  /* --- 2. HERO SECTION --- */
+  .hero-banner {
+    height: 85vh;
+    background-size: cover;
+    background-position: center top;
+    position: relative;
+    color: white;
+    display: flex;
+    align-items: center;
+  }
+  
+  .hero-fade-overlay {
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(to right, #0a050a 10%, transparent 60%, #0a050a 100%),
+                linear-gradient(to bottom, transparent 70%, #141414 100%);
+    z-index: 1;
+  }
+  
+  .hero-content-box {
+    margin-left: 50px;
+    max-width: 600px;
+    z-index: 10;
+    position: relative;
+    margin-top: 50px;
+  }
+  
+  .hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+  }
+  
+  .hero-overview {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #ddd;
+    margin-bottom: 30px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .hero-buttons { display: flex; gap: 15px; }
+  
+  .btn-play, .btn-info {
+    border: none; padding: 12px 35px;
+    font-size: 1.1rem; font-weight: 700;
+    border-radius: 4px; cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .btn-play { background-color: white; color: black; }
+  .btn-play:hover { opacity: 0.8; }
+  .btn-info { background-color: rgba(109, 109, 110, 0.7); color: white; }
+  .btn-info:hover { background-color: rgba(109, 109, 110, 0.4); }
+  
+  /* --- 3. ROWS CONTAINER & SCROLL ARROWS --- */
+  .rows-container {
+      position: relative;
+      z-index: 20;
+      margin-top: 0px; 
+      padding-top: 20px;
+      padding-bottom: 50px;
+      background-color: #141414;
+  }
+  
+  /* Săgețile de navigare (Nou) */
+  .slider-arrow {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 50px;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0; /* Ascunse default */
+    transition: opacity 0.3s, background 0.3s;
+    color: white;
+  }
+  .slider-arrow:hover { background-color: rgba(0,0,0,0.8); }
+  .slider-arrow svg { width: 40px; height: 40px; fill: white; }
+  
+  /* Arată săgețile când ești cu mouse-ul pe rând */
+  .upcoming-section:hover .slider-arrow { opacity: 1; }
+  
+  .slider-arrow.left { left: 0; }
+  .slider-arrow.right { right: 0; }
+  
+  /* Ajustări Movie Card */
+  .movie-card {
+    cursor: pointer;
+    transition: transform 0.2s;
+    pointer-events: auto !important;
+    /* Fără pointer-events dubioase! Acum e click normal. */
+  }
+  .movie-card:hover {
+    transform: scale(1.05);
+    z-index: 10;
+  }
+  /* Re-activăm scrollbar-ul orizontal dar îl ascundem vizual */
+  .movie-slider {
+    display: flex;
+    padding: 20px;
+    overflow-x: scroll; /* Permite scroll */
+    scroll-behavior: smooth; /* Scroll lin */
+    scrollbar-width: none; /* Firefox hide */
+  }
+  .movie-slider::-webkit-scrollbar { display: none; /* Chrome hide */ }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .dashboard-nav { padding: 15px 20px; }
+    .nav-left, .nav-right { display: none; } 
+    .nav-center { flex: 1; text-align: center; }
+    .slider-arrow { display: none; } /* Pe mobil facem swipe cu degetul, nu săgeți */
+  }
+  
+  /* --- AI FAB & MODAL --- */
+  .ai-fab {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, #9c27b0, #6a0080);
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(156, 39, 176, 0.6);
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer; z-index: 9999;
+    animation: pulse 3s infinite;
+  }
+  .ai-fab:hover { transform: scale(1.1); }
+  .ai-fab-icon { width: 30px; height: 30px; fill: white; }
+  
+  .ai-chat-window {
+    position: fixed; bottom: 100px; right: 30px;
+    width: 320px; height: 400px;
+    background: rgba(20,20,20,0.95);
+    border: 1px solid #9c27b0;
+    border-radius: 15px;
+    z-index: 9998;
+    display: none; flex-direction: column;
+  }
+  .ai-chat-window.open { display: flex; }
+  .chat-header { padding: 15px; background: #9c27b0; color: white; font-weight: bold; display: flex; justify-content: space-between; }
+  .chat-body { padding: 20px; color: #ddd; text-align: center; flex: 1; }
+  
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(156, 39, 176, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(156, 39, 176, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(156, 39, 176, 0); }
+  }
+  
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 10000;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; animation: fadeIn 0.3s forwards;
+    /* Adăugăm padding ca să nu fie lipit de margini pe mobil */
+    padding: 20px;
+}
+.modal-content {
+    background-color: #181818;
+    width: 100%; 
+    max-width: 900px; /* Lățimea maximă */
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,0,0,0.9);
+    animation: scaleUp 0.3s forwards;
+
+    /* --- CHEIA PENTRU SCROLL --- */
+    max-height: 90vh;   /* Să nu fie mai înalt de 90% din ecran */
+    overflow-y: auto;   /* Activează scroll vertical dacă e nevoie */
+    overflow-x: hidden; /* Fără scroll orizontal pe fereastra mare */
+    display: flex;
+    flex-direction: column;
+}
+/* Scrollbar Personalizat pentru Modal (Să fie frumos, nu gri standard) */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+.modal-content::-webkit-scrollbar-track {
+    background: #181818;
+}
+.modal-content::-webkit-scrollbar-thumb {
+    background: #444; 
+    border-radius: 4px;
+}
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: #9c27b0; /* Mov la hover */
+}
+    .modal-close-btn {
+      position: absolute; top: 15px; right: 15px;
+      background: rgba(0, 0, 0, 0.5); color: white;
+      border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem;
+      cursor: pointer; z-index: 20; transition: background 0.2s;
+    }
+    .modal-close-btn:hover { background: white; color: black; }
+    .modal-video-container { position: relative; padding-bottom: 56.25%; height: 0; background: black; }
+    .modal-video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .modal-info { padding: 30px; color: white; background: #181818;}
+    .modal-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; }
+    .modal-meta { display: flex; gap: 20px; color: #aaa; font-size: 1rem; margin-bottom: 20px; align-items: center; }
+    .modal-rating { color: #46d369; font-weight: bold; border: 1px solid #46d369; padding: 2px 5px; border-radius: 3px; }
+    .modal-desc { font-size: 1.1rem; line-height: 1.6; color: #ddd; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes scaleUp { from { transform: scale(0.9); } to { transform: scale(1); } }
+
+    /* --- CARD HOVER ACTIONS --- */
+.movie-card {
+    position: relative; /* Necesar pentru a poziționa overlay-ul */
+    overflow: hidden;   /* Să nu iasă butoanele din card */
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* Întunecă imaginea */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    opacity: 0; /* Invizibil default */
+    transition: opacity 0.3s ease;
+}
+
+/* Când ești cu mouse-ul pe card, arată overlay-ul */
+.movie-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.card-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    transition: all 0.2s;
+}
+
+.card-btn:hover {
+    background-color: white;
+    color: black;
+    transform: scale(1.1);
+}
+
+.card-btn.play { border-color: #46d369; color: #46d369; } /* Verde Netflix pentru play */
+.card-btn.play:hover { background-color: #46d369; color: white; }
+
+/* Definim animația */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* Vine de jos */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aplicăm animația pe elementele din Hero */
+.hero-title {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0; /* Ascuns inițial */
+}
+
+.hero-overview {
+    animation: fadeInUp 0.8s ease-out 0.2s forwards; /* 0.2s întârziere */
+    opacity: 0;
+}
+
+.hero-buttons {
+    animation: fadeInUp 0.8s ease-out 0.4s forwards; /* 0.4s întârziere */
+    opacity: 0;
+}
+
+/* --- MODAL UPDATES --- */
+.modal-tagline {
+    font-style: italic;
+    color: #9c27b0; /* Mov */
+    margin-left: 15px;
+    font-size: 1.1rem;
+}
+
+.modal-genres {
+    display: flex; gap: 10px; margin-left: 20px;
+}
+
+.genre-tag {
+    background: rgba(255,255,255,0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #ddd;
+}
+
+/* Lista de Actori */
+.modal-cast-section {
+    margin-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 15px;
+}
+
+.cast-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.actor-card {
+    text-align: center;
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.actor-card img, .no-actor-img {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 5px;
+    border: 2px solid #333;
+}
+
+.no-actor-img {
+    background: #333; display: flex; align-items: center; justify-content: center; color: #777; margin: 0 auto;
+}
+
+.actor-name {
+    font-size: 0.75rem; color: #ccc; display: block; line-height: 1.2;
+}
+/* Butonul de Toggle */
+.toggle-details-btn {
+    background-color: transparent;
+    border: 1px solid #9c27b0; /* Mov */
+    color: #9c27b0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-left: 20px;
+}
+
+.toggle-details-btn:hover {
+    background-color: #9c27b0;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(156, 39, 176, 0.4);
+}
+
+/* Efectul de Acordeon (Animația de deschidere) */
+.details-accordion {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease-out, opacity 0.3s ease;
+}
+
+.details-accordion.open {
+    max-height: 1000px; /* Destul de mare ca să încapă tot */
+    opacity: 1;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+/* 1. Containerul principal al detaliilor */
+.details-container {
+    padding-top: 10px;
+    /* Asigură că elementul ocupă spațiul necesar */
+    width: 100%; 
+}
+
+/* 2. Animația de apariție (Fade In + Slide Up) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px); /* Vine de jos cu 20px */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* 3. Stilizare Metadata (Scor, An, Genuri) */
+.modal-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* Permite trecerea pe rând nou pe mobil */
+    gap: 15px;
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.modal-rating {
+    color: #46d369; /* Verde Netflix */
+    font-weight: bold;
+    border: 1px solid #46d369;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Etichetele de Gen (Ex: Action, Drama) */
+.genre-tag {
+    background: rgba(156, 39, 176, 0.2); /* Mov transparent */
+    border: 1px solid rgba(156, 39, 176, 0.5);
+    color: #e0e0e0;
+    padding: 4px 12px;
+    border-radius: 20px; /* Rotunjite complet */
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    cursor: default;
+}
+
+.genre-tag:hover {
+    background: rgba(156, 39, 176, 0.6);
+    transform: scale(1.05);
+}
+
+/* 4. LISTA DE ACTORI (CAST) - Aici reparăm scroll-ul */
+.modal-cast-section {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1); /* Linie separator fină */
+    padding-top: 20px;
+}
+
+.cast-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    /* Mărim padding-ul de jos ca să aibă loc imaginile și scrollbar-ul */
+    padding-bottom: 25px; 
+    padding-top: 10px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #9c27b0 #222;
+}
+
+/* Scrollbar personalizat pentru Chrome/Edge/Safari */
+.cast-list::-webkit-scrollbar {
+    height: 8px;
+}
+.cast-list::-webkit-scrollbar-track {
+    background: #222;
+    border-radius: 4px;
+}
+.cast-list::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+.cast-list::-webkit-scrollbar-thumb:hover {
+    background: #9c27b0; /* Se face mov la hover */
+}
+
+/* Cardul Actorului */
+.actor-card {
+    min-width: 90px; /* Lățime fixă minimă ca să nu fie striviți */
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.actor-card:hover {
+    transform: scale(1.1); /* Mărește puțin actorul la mouse over */
+}
+
+.actor-card img {
+    width: 70px; 
+    height: 70px;
+    border-radius: 50%; /* Cerc perfect */
+    object-fit: cover;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.actor-card:hover img {
+    border-color: #9c27b0; /* Bordură mov la hover */
+}
+
+.no-actor-img {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: #333;
+    display: flex; justify-content: center; align-items: center;
+    margin: 0 auto 8px auto;
+    font-weight: bold; color: #555;
+}
+
+.actor-name {
+    font-size: 0.8rem;
+    color: #ddd;
+    line-height: 1.3;
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis; /* ... dacă numele e prea lung */
+}
+
+/* =========================================
+   SEARCH PAGE STYLES & ANIMATIONS
+   ========================================= */
+
+/* Containerul principal al grilei */
+.search-grid-container {
+    padding: 30px 50px;
+}
+
+/* Grila responsive */
+.movie-grid {
+    display: grid;
+    /* Se adaptează automat numărul de coloane în funcție de ecran.
+       Minim 200px lățime per card. */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px; /* Spațiu între carduri */
+}
+
+/* Ajustări pentru cardurile din grilă */
+.movie-grid .movie-card {
+    /* FORȚĂM aspectul de poster (2:3) ca să nu fie tăiate */
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    /* Ascundem inițial pentru animație */
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.movie-grid .movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Umple containerul fără să deformeze imaginea */
+}
+
+/* Titlul filmului sub card */
+.grid-movie-title {
+    color: #e0e0e0;
+    margin-top: 10px;
+    font-size: 1rem;
+    text-align: center;
+    white-space: nowrap; /* Să nu treacă pe rândul 2 */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Adaugă "..." dacă e prea lung */
+}
+
+/* CLASA PENTRU ANIMAȚIE (se aplică din React) */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Header-ul paginii de search */
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 0 50px;
+    margin-top: 30px;
+}
+
+/* Mesaj când nu se găsește nimic */
+.no-results {
+    text-align: center;
+    color: #777;
+    font-size: 1.5rem;
+    margin-top: 50px;
+}
+
+/* --- STILURI NOI PENTRU BUTOANELE DIN MODAL --- */
+.modal-action-btn {
+    padding: 8px 18px;
+    border-radius: 20px; /* Margini rotunjite elegante */
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Buton cu contur (Outline) - Pentru Detalii și Watchlist */
+.modal-action-btn.outline {
+    background-color: transparent;
+    color: #d580ff; /* Roz-Mov */
+    border: 1px solid #9c27b0;
+}
+
+.modal-action-btn.outline:hover {
+    background-color: rgba(156, 39, 176, 0.1);
+    border-color: #d580ff;
+}
+
+/* Buton plin (Solid) - Pentru "L-am văzut" */
+.modal-action-btn.solid {
+    background-color: #9c27b0;
+    color: white;
+    border: 1px solid #9c27b0;
+}
+
+.modal-action-btn.solid:hover {
+    background-color: #7b1fa2;
+    border-color: #7b1fa2;
+}
+
+/* --- STILURI PENTRU BUTOANELE DIN MODAL (Detalii / Watchlist / Văzut) --- */
+.modal-action-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.modal-action-btn.outline {
+    background-color: transparent;
+    color: #d580ff;
+    border: 1px solid #9c27b0;
+}
+
+.modal-action-btn.outline:hover {
+    background-color: rgba(156, 39, 176, 0.1);
+    border-color: #d580ff;
+}
+
+.modal-action-btn.solid {
+    background-color: #9c27b0;
+    color: white;
+    border: 1px solid #9c27b0;
+}
+
+.modal-action-btn.solid:hover {
+    background-color: #7b1fa2;
+    border-color: #7b1fa2;
+}
