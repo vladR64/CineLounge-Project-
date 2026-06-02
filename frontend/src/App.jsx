@@ -9,6 +9,10 @@ import ForumPage from './ForumPage';
 import TopicPage from './TopicPage';
 import ProfilePage from './ProfilePage';
 import MyStats from './MyStats';
+import CategoriesPage from './CategoriesPage';
+import NewsPage from './NewsPage';
+import ForYouPage from './ForYouPage';
+import CineSwipe from './CineSwipe';
 import './App.css';
 
 function App() {
@@ -27,7 +31,11 @@ function App() {
         {/* RUTA NOUĂ: ID-ul este dinamic */}
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/forum/topic/:id" element={<TopicPage />} />
-        <Route path="/mystats" element={<MyStats />} />
+         <Route path="/mystats" element={<MyStats />} />
+         <Route path="/categorii" element={<CategoriesPage />} />
+         <Route path="/news" element={<NewsPage />} />
+         <Route path="/pentru-tine" element={<ForYouPage />} />
+         <Route path="/cineswipe" element={<CineSwipe />} />
       </Routes>
     </Router>
   );
